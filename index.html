@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AJ Donaldson – Professional Services 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    padding: 24px 16px;
+  }
+
+  .card {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 60%, #24243e 100%);
+    color: #fff;
+    padding: 48px 32px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(240,192,64,0.15), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(100,149,237,0.15), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .summer-tag {
+    display: inline-block;
+    background: linear-gradient(90deg, #f0c040, #f7971e);
+    color: #1a1a2e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+    position: relative;
+  }
+
+  .header h1 span { color: #f0c040; }
+
+  .header .name {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #90caf9;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .header .tagline {
+    font-size: 14px;
+    color: #cfd8dc;
+    max-width: 480px;
+    margin: 0 auto 22px;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .badge-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(240,192,64,0.5);
+    color: #f0c040;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+
+  /* INTRO STRIP */
+  .intro-strip {
+    background: linear-gradient(90deg, #f0f7ff, #fdf6e3);
+    padding: 20px 32px;
+    border-bottom: 1px solid #e8e0d5;
+    font-size: 13.5px;
+    color: #333;
+    line-height: 1.8;
+    text-align: center;
+  }
+
+  .intro-strip strong { color: #0f3460; }
+
+  /* SECTIONS */
+  .section {
+    padding: 28px 32px;
+    border-bottom: 1px solid #f0ece6;
+  }
+
+  .section:last-child { border-bottom: none; }
+
+  .section-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #302b63;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, #302b63, transparent);
+  }
+
+  /* SERVICE GRID */
+  .service-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 480px) {
+    .service-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 28px; }
+  }
+
+  .service-card {
+    background: #f8f6ff;
+    border-left: 4px solid #302b63;
+    border-radius: 8px;
+    padding: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .service-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(48,43,99,0.12);
+    background: #f1edff;
+  }
+
+  .service-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #1a1a2e;
+  }
+
+  .service-card p {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.55;
+  }
+
+  /* PRICING */
+  .price-table { width: 100%; border-collapse: collapse; }
+
+  .price-table tr { border-bottom: 1px solid #f0ece6; transition: background 0.2s; }
+  .price-table tr:last-child { border-bottom: none; }
+
+  .price-table td {
+    padding: 13px 8px;
+    font-size: 13px;
+    vertical-align: middle;
+  }
+
+  .price-table td:first-child { color: #333; font-weight: 500; }
+  .price-table td:last-child {
+    text-align: right;
+    color: #302b63;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .price-highlight { background: linear-gradient(90deg, #f0f0ff, #fdf6e3); border-radius: 8px; }
+  .price-highlight td { padding: 16px 8px !important; }
+
+  .best-value {
+    display: inline-block;
+    background: linear-gradient(90deg, #f0c040, #f7971e);
+    color: #1a1a2e;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 8px;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
+  /* NOTE BOX */
+  .note-box {
+    background: linear-gradient(135deg, #f0f0ff, #fdf6e3);
+    border: 1px solid #c5b8f0;
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #444;
+  }
+
+  .note-box strong { color: #302b63; }
+
+  /* FORM */
+  .form-field { display: flex; flex-direction: column; gap: 4px; }
+
+  .form-field label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #302b63;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    padding: 11px 14px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: all 0.2s;
+    background: #fafafa;
+    color: #333;
+  }
+
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    border-color: #302b63;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(48,43,99,0.1);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 480px) { .form-grid { grid-template-columns: 1fr; } }
+
+  /* DYNAMIC ESTIMATE BOX */
+  .estimate-box {
+    background: #f1f0fa;
+    border-left: 4px solid #f0c040;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    color: #1a1a2e;
+    display: none;
+    font-weight: 600;
+  }
+
+  .submit-btn {
+    background: linear-gradient(135deg, #0f0c29, #302b63);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    width: 100%;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .submit-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .confirm-box {
+    display: none;
+    background: #e8f5e9;
+    border: 1px solid #81c784;
+    border-radius: 8px;
+    padding: 20px;
+    font-size: 14px;
+    color: #2e7d32;
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: linear-gradient(135deg, #0f0c29, #302b63);
+    color: #fff;
+    text-align: center;
+    padding: 28px 32px;
+  }
+
+  .footer .cta {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #f0c040;
+  }
+
+  .footer p { font-size: 13px; color: #90a4ae; line-height: 2; }
+  .footer a { color: #f0c040; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="summer-tag">☀️ Summer 2026 · Hillsborough County</div>
+    <div class="name">A J Donaldson</div>
+    <h1>Professional <span>Support</span> Services</h1>
+    <p class="tagline">17+ years in social services, care coordination, and program management — now available to work directly for you.</p>
+    <div class="badge-row">
+      <span class="badge">Mediator · FL</span>
+      <span class="badge">Paralegal Cert.</span>
+      <span class="badge">DEI Certified</span>
+      <span class="badge">Mental Health First Aid</span>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro-strip">
+    Results-driven professional with expertise in <strong>case management, care coordination, and direct service delivery</strong> for individuals with complex needs. Committed to whole-person approaches, person-centered planning, and connecting people to the right resources — <strong>now offering those skills directly to you.</strong>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="section">
+    <div class="section-title">What I Offer (Click to Select)</div>
+    <div class="service-grid">
+
+      <div class="service-card" onclick="selectService('Personal Assistant')">
+        <h3>📋 Personal Assistant</h3>
+        <p>Scheduling, appointment coordination, errand management, and day-to-day task support so you can focus on what matters.</p>
+      </div>
+
+      <div class="service-card" onclick="selectService('Organization & Systems')">
+        <h3>🗂️ Organization & Systems</h3>
+        <p>Digital filing, records cleanup, and building easy-to-use tracking systems for your home or business.</p>
+      </div>
+
+      <div class="service-card" onclick="selectService('Data Entry & Records')">
+        <h3>💻 Data Entry & Records</h3>
+        <p>Accurate data entry, spreadsheet management, database updates, and documentation support.</p>
+      </div>
+
+      <div class="service-card" onclick="selectService('Document Creation')">
+        <h3>📄 Document Creation</h3>
+        <p>Resumes, cover letters, proposals, SOPs, care plans, and professional correspondence — done right.</p>
+      </div>
+
+      <div class="service-card" onclick="selectService('Small Business Support')">
+        <h3>🏢 Small Business Support</h3>
+        <p>Administrative assistance, partner outreach, program documentation, and operational cleanup for small businesses and nonprofits.</p>
+      </div>
+
+      <div class="service-card" onclick="selectService('Advocacy & Systems Navigation')">
+        <h3>🤝 Advocacy & Navigation</h3>
+        <p>Help navigating social services, benefits systems, nonprofit resources, and community programs for individuals and families.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="section">
+    <div class="section-title">Service Rates</div>
+    <table class="price-table">
+      <tr id="rate-single">
+        <td>Single Task / Quick Turnaround<br><small style="color:#888">1–2 hrs · docs, data entry, forms</small></td>
+        <td>$35 – $50</td>
+      </tr>
+      <tr id="rate-hourly">
+        <td>Hourly Rate<br><small style="color:#888">General admin, personal assistant, research</small></td>
+        <td>$40/hr</td>
+      </tr>
+      <tr id="rate-doc">
+        <td>Document Package<br><small style="color:#888">Resume + cover letter + 1 follow-up revision</small></td>
+        <td>$75</td>
+      </tr>
+      <tr id="rate-advocacy">
+        <td>Advocacy & Systems Navigation<br><small style="color:#888">Benefits, nonprofits, community resources</small></td>
+        <td>$40/hr</td>
+      </tr>
+      <tr id="rate-bundle" class="price-highlight">
+        <td><strong>Summer Bundle — 10 Hours</strong> <span class="best-value">Best Value</span><br><small style="color:#888">Use across multiple services · valid 30 days</small></td>
+        <td><strong>$350</strong></td>
+      </tr>
+      <tr id="rate-retainer">
+        <td>Small Business Monthly Retainer<br><small style="color:#888">Up to 15 hrs/mo · admin, docs, coordination</small></td>
+        <td>$500/mo</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- NOTE -->
+  <div class="section">
+    <div class="note-box">
+      <strong>Who I work with:</strong> Individuals navigating complex systems, families needing support, and small businesses or nonprofits that need a steady, experienced hand. Whether you're job searching, managing paperwork, building a business, or just trying to get organized — I bring 17+ years of real-world experience to your situation.<br><br>
+      <strong>⚡ Turnaround:</strong> Most tasks completed within 24–48 hours. Rush available. Remote and local clients welcome.
+    </div>
+  </div>
+
+  <!-- REQUEST FORM -->
+  <div id="form-container" class="section">
+    <div class="section-title">Request a Service</div>
+    
+    <!-- Real Working Form using Formspree -->
+    <form id="native-request-form" onsubmit="submitRequest(event)" style="display:flex; flex-direction:column; gap:14px;">
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="req-name">Your Name *</label>
+          <input id="req-name" name="name" type="text" placeholder="First and Last Name" required/>
+        </div>
+        <div class="form-field">
+          <label for="req-contact">Email or DM Handle *</label>
+          <input id="req-contact" name="contact" type="text" placeholder="email@example.com or @handle" required/>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="req-service">Service Needed *</label>
+        <select id="req-service" name="service" onchange="updatePriceEstimate()" required>
+          <option value="">-- Select a Service --</option>
+          <option value="Personal Assistant">Personal Assistant ($40/hr)</option>
+          <option value="Organization & Systems">Organization & Systems ($40/hr)</option>
+          <option value="Data Entry & Records">Data Entry & Records ($35 - $50 single task)</option>
+          <option value="Document Creation">Document Creation (Packages starting at $75)</option>
+          <option value="Small Business Support">Small Business Support ($40/hr)</option>
+          <option value="Advocacy & Systems Navigation">Advocacy & Systems Navigation ($40/hr)</option>
+          <option value="Summer Bundle">Summer Bundle (10 hrs — $350)</option>
+          <option value="Monthly Retainer">Monthly Retainer (15 hrs/mo — $500)</option>
+          <option value="Other">Other / Not Sure</option>
+        </select>
+      </div>
+
+      <!-- Dynamic Rate Box -->
+      <div id="rate-estimate" class="estimate-box"></div>
+
+      <div class="form-field">
+        <label for="req-desc">Brief Description</label>
+        <textarea id="req-desc" name="description" rows="3" placeholder="Give me a quick idea of what you need help with..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Send My Request ✉️</button>
+    </form>
+
+    <div id="req-confirm" class="confirm-box">
+      <h2>✅ Request received!</h2>
+      <p style="margin-top: 8px; color: #1b5e20;">Thank you for reaching out. AJ will follow up via your preferred contact within 24 hours.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="cta">Let's get things done.</div>
+    <p>
+      📧 <a href="mailto:ajdonaldson01@gmail.com">ajdonaldson01@gmail.com</a><br>
+      📍 Serving Hillsborough County, FL<br>
+      <em style="color:#607d8b; font-size:12px;">DM or email to discuss your needs. No project too small.</em>
+    </p>
+  </div>
+
+</div>
+
+<script>
+// Dynamic interactions for a premium experience
+function selectService(serviceName) {
+  const selectEl = document.getElementById('req-service');
+  for (let i = 0; i < selectEl.options.length; i++) {
+    if (selectEl.options[i].value === serviceName) {
+      selectEl.selectedIndex = i;
+      break;
+    }
+  }
+  updatePriceEstimate();
+  document.getElementById('form-container').scrollIntoView({ behavior: 'smooth' });
+}
+
+function updatePriceEstimate() {
+  const service = document.getElementById('req-service').value;
+  const estimateBox = document.getElementById('rate-estimate');
+  
+  // Reset row highlights
+  document.querySelectorAll('.price-table tr').forEach(tr => tr.style.background = 'none');
+  document.getElementById('rate-bundle').style.background = 'linear-gradient(90deg, #f0f0ff, #fdf6e3)';
+
+  if (!service) {
+    estimateBox.style.display = 'none';
+    return;
+  }
+
+  estimateBox.style.display = 'block';
+  
+  switch(service) {
+    case 'Personal Assistant':
+    case 'Organization & Systems':
+    case 'Small Business Support':
+      estimateBox.innerHTML = "💰 Estimated Rate: $40/hr";
+      document.getElementById('rate-hourly').style.background = '#f1edff';
+      break;
+    case 'Data Entry & Records':
+      estimateBox.innerHTML = "💰 Estimated Rate: $35 – $50 standard turnaround / $40/hr ongoing project coordination";
+      document.getElementById('rate-single').style.background = '#f1edff';
+      break;
+    case 'Document Creation':
+      estimateBox.innerHTML = "💰 Estimated Rate: $75 package rate (Includes Resume + Cover Letter + Revision)";
+      document.getElementById('rate-doc').style.background = '#f1edff';
+      break;
+    case 'Advocacy & Systems Navigation':
+      estimateBox.innerHTML = "💰 Estimated Rate: $40/hr tailored consulting and support";
+      document.getElementById('rate-advocacy').style.background = '#f1edff';
+      break;
+    case 'Summer Bundle':
+      estimateBox.innerHTML = "🔥 Summer Bundle Selected: $350 flat rate for 10 hours of dynamic support";
+      document.getElementById('rate-bundle').style.background = '#e1d9ff';
+      break;
+    case 'Monthly Retainer':
+      estimateBox.innerHTML = "💼 Executive Retainer Selected: $500/month flat rate for continuous monthly workflow management";
+      document.getElementById('rate-retainer').style.background = '#f1edff';
+      break;
+    default:
+      estimateBox.innerHTML = "💬 Let's hop on a call or discuss via email to align on a fair task-based rate.";
+  }
+}
+
+async function submitRequest(event) {
+  event.preventDefault(); // Stop page refresh
+
+  const form = document.getElementById('native-request-form');
+  const btn = form.querySelector('.submit-btn');
+  
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  // Gathering data directly from form attributes
+  const formData = new FormData(form);
+  const object = Object.fromEntries(formData.entries());
+  const json = JSON.stringify(object);
+
+  try {
+    const res = await fetch('https://formspree.io/f/ajdonaldson01@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: json
+    });
+
+    if (res.ok) {
+      form.style.display = 'none';
+      document.getElementById('req-confirm').style.display = 'block';
+    } else {
+      alert('Submission failed. Please reach out directly to ajdonaldson01@gmail.com.');
+      btn.textContent = 'Send My Request ✉️';
+      btn.disabled = false;
+    }
+  } catch(e) {
+    alert('Network error. Please reach out directly to ajdonaldson01@gmail.com.');
+    btn.textContent = 'Send My Request ✉️';
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
